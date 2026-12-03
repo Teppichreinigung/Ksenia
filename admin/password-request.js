@@ -14,7 +14,7 @@ button.addEventListener("click", async () => {
   button.disabled = true;
   message.textContent = "";
   try {
-    const redirectTo = new URL("admin.html?password_setup=1", window.location.href).href;
+    const redirectTo = new URL("admin.html", window.location.href).href;
     const { error } = await supabase.auth.resetPasswordForEmail(emailInput.value.trim(), { redirectTo });
     if (error) throw error;
     message.textContent = "Falls das Konto existiert, wurde ein Passwort-Link angefordert. Prüfen Sie auch den Spam-Ordner.";
