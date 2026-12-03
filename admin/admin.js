@@ -28,7 +28,6 @@ const customerSearchInput = document.querySelector("#customer-search");
 const customerSearchMessage = document.querySelector("#customer-search-message");
 const customerResults = document.querySelector("#customer-results");
 const times = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"];
-const isManagerPortal = new URLSearchParams(window.location.search).get("portal") === "manager";
 const statusNames = {
   new: "Neu",
   confirmed: "Bestätigt",
@@ -41,16 +40,6 @@ let currentRole = "";
 let unsubscribeBookings = null;
 let calendarChannel = null;
 let calendarRequest = 0;
-
-if (isManagerPortal) {
-  document.title = "Teamverwaltung – Ksenia Teppich- & Hausreinigung";
-  document.querySelector("#portal-heading").textContent = "Teamverwaltung";
-  document.querySelector("#portal-description").textContent = "Termine, Kundendaten, Verfügbarkeiten und Preise verwalten.";
-  document.querySelector("#login-title").textContent = "Team-Anmeldung";
-  document.querySelector("#login-instructions").textContent = "Melden Sie sich mit dem Zugang an, den Sie per Einladungs-E-Mail erhalten haben.";
-  document.querySelector("#login-note").textContent = "Falls Sie Ihr Passwort vergessen haben, kann der Inhaber einen neuen Link an Ihre E-Mail-Adresse senden.";
-  document.querySelector(".brand-descriptor").textContent = "Teamverwaltung";
-}
 
 function showMessage(element, message, state = "") {
   element.textContent = message;
@@ -262,7 +251,7 @@ async function loadManagers() {
   const { data, error } = await supabase
     .from("admin_users")
     .select("user_id,email,role,disabled,created_at")
-    .eq("role", "manager")
+    .eq("role", "owner")
     .order("created_at", { ascending: true });
   if (error) throw error;
   userList.replaceChildren();
@@ -292,7 +281,7 @@ async function loadManagers() {
           .from("admin_users")
           .update({ disabled: nextState })
           .eq("user_id", manager.user_id)
-          .eq("role", "manager");
+          .eq("role", "owner");
         if (updateError) throw updateError;
         showMessage(usersMessage, nextState ? "Der Verwaltungszugang wurde gesperrt." : "Der Verwaltungszugang wurde wieder freigegeben.", "success");
         await loadManagers();
@@ -308,7 +297,7 @@ async function loadManagers() {
       if (!window.confirm(`Einen Passwort-Link an ${manager.email} senden?`)) return;
       resetButton.disabled = true;
       try {
-        const redirectTo = new URL("../admin/?portal=manager", window.location.href).href;
+        const redirectTo = new URL("admin.html", window.location.href).href;
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(manager.email, { redirectTo });
         if (resetError) throw resetError;
         showMessage(usersMessage, `Ein Passwort-Link wurde an ${manager.email} gesendet.`, "success");
@@ -522,23 +511,17 @@ async function handleAuthChange(user, authEvent = "") {
     showMessage(loginMessage, "Der Zugang konnte nicht geprüft werden. Prüfen Sie die Supabase-Konfiguration.");
     return;
   }
-  if (!roleRecord || roleRecord.disabled || !["owner", "manager"].includes(roleRecord.role)) {
+  if (!roleRecord || roleRecord.disabled || !["admin", "owner"].includes(roleRecord.role)) {
     showMessage(loginMessage, "Dieses Konto ist nicht für die Verwaltung freigeschaltet.");
-    return;
-  }
-  if (isManagerPortal ? !["owner", "manager"].includes(roleRecord.role) : roleRecord.role !== "owner") {
-    showMessage(loginMessage, isManagerPortal
-      ? "Dieses Konto ist nicht für die Teamverwaltung freigeschaltet."
-      : "Der Inhaberbereich ist nur mit dem Super-Admin-Konto erreichbar.");
     return;
   }
 
   currentRole = roleRecord.role;
   loginPanel.hidden = true;
   dashboard.hidden = false;
-  signedInUser.textContent = `${roleRecord.email} · ${currentRole === "owner" ? "Inhaber" : "Teamzugang"}`;
-  document.querySelectorAll(".owner-only").forEach((section) => {
-    section.hidden = currentRole !== "owner";
+  signedInUser.textContent = `${roleRecord.email} · ${currentRole === "admin" ? "Admin" : "Besitzerin"}`;
+  document.querySelectorAll(".admin-only").forEach((section) => {
+    section.hidden = currentRole !== "admin";
   });
   calendarDateInput.value = localDateKey(new Date());
 
@@ -552,7 +535,7 @@ async function handleAuthChange(user, authEvent = "") {
       })
       .subscribe();
     await loadCalendarSlots();
-    if (currentRole === "owner") await loadManagers();
+    if (currentRole === "admin") await loadManagers();
   } catch (settingsError) {
     console.error("Verwaltung konnte nicht geladen werden:", settingsError);
     showMessage(loginMessage, "Die Verwaltung konnte nicht geladen werden. Prüfen Sie die Datenbankmigration.");
@@ -672,12 +655,12 @@ userForm.addEventListener("submit", async (event) => {
   const email = emailInput.value.trim().toLowerCase();
   const { error } = await supabase.functions.invoke("invite-manager", { body: { email } });
   if (error) {
-    console.error("Teamzugang konnte nicht eingeladen werden:", error);
+    console.error("Besitzerzugang konnte nicht eingeladen werden:", error);
     showMessage(usersMessage, "Einladung fehlgeschlagen. Prüfen Sie die Supabase-Funktion und den E-Mail-Versand.");
     return;
   }
   emailInput.value = "";
-  showMessage(usersMessage, "Einladung wurde versendet. Die Chefin kann über den E-Mail-Link ein Passwort festlegen.", "success");
+  showMessage(usersMessage, "Einladung wurde versendet. Die Besitzerin kann über den E-Mail-Link ein Passwort festlegen.", "success");
   try {
     await loadManagers();
   } catch (error) {
