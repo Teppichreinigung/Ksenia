@@ -1,13 +1,14 @@
 const query = new URLSearchParams(window.location.search);
 const hash = new URLSearchParams(window.location.hash.slice(1));
 const type = query.get("type") || hash.get("type");
-const hasAuthError = ["error", "error_code", "error_description"].some(
+const hasAuthError = query.get("auth_error") === "1" || ["error", "error_code", "error_description"].some(
   (key) => query.has(key) || hash.has(key)
 );
 const isAuthCallback = query.get("password_setup") === "1" || ["invite", "recovery"].includes(type)
   || query.has("code")
   || query.has("token_hash")
   || hash.has("access_token");
+const authErrorMessage = "Der E-Mail-Link konnte nicht bestätigt werden. Er kann abgelaufen oder bereits verwendet sein. Warten Sie wegen des E-Mail-Limits bitte, bevor Sie einen neuen anfordern.";
 
 if (hasAuthError) {
   sessionStorage.removeItem("ksenia-password-setup");
@@ -16,6 +17,18 @@ if (hasAuthError) {
     destination.search = "?auth_error=1";
     destination.hash = "";
     window.location.replace(destination.href);
+  } else {
+    const showAuthError = () => {
+      const message = document.querySelector("#login-message");
+      if (!message) return;
+      message.textContent = authErrorMessage;
+      message.removeAttribute("data-state");
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", showAuthError, { once: true });
+    } else {
+      showAuthError();
+    }
   }
 } else if (isAuthCallback) {
   sessionStorage.setItem("ksenia-password-setup", "1");
