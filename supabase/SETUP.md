@@ -5,7 +5,7 @@ Anfragen, Verfügbarkeiten, Preise, Website-Modus und Zugriffsrollen liegen in S
 1. Supabase-Projekt erstellen, öffentliche Registrierung deaktivieren und Authentifizierung mit E-Mail/Passwort aktivieren. E-Mail-Bestätigung eingeschaltet lassen.
 2. Beide Migrationen in Reihenfolge ausführen: zuerst `supabase/migrations/20261202223000_initial_schema.sql`, danach `supabase/migrations/20261202231300_customer_directory_and_access_controls.sql`. Alternativ mit Supabase CLI veröffentlichen.
 3. Die Funktion `invite-manager` deployen. Sie nutzt die serverseitigen Supabase-Umgebungsvariablen; der Service-Role-Key gehört nur in Supabase.
-4. In Authentication → URL Configuration `https://teppichreinigung.github.io/Ksenia/` als Site URL eintragen und `https://teppichreinigung.github.io/Ksenia/admin.html` sowie `https://teppichreinigung.github.io/Ksenia/admin/` als Redirect-URLs erlauben. Einladungen und Passwort-Links führen zum gemeinsamen Portal.
+4. In Authentication → URL Configuration `https://teppichreinigung.github.io/Ksenia/` als Site URL eintragen und `https://teppichreinigung.github.io/Ksenia/admin.html` sowie `https://teppichreinigung.github.io/Ksenia/admin/` als Redirect-URLs erlauben. Zusätzlich `https://teppichreinigung.github.io/Ksenia/admin.html?password_setup=1` als Redirect-URL erlauben. Einladungs- und Passwortlinks führen zum Passwortformular; Callback-Links, die auf die Startseite zurückkehren, werden dorthin weitergeleitet.
 5. Den Admin in Authentication → Users per Einladungs-E-Mail anlegen. Sobald das Konto bestätigt ist, die User-ID aus Supabase Auth in diese SQL-Abfrage einsetzen, um den ersten Adminzugang einzurichten:
 
    ```sql
