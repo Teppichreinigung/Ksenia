@@ -1,7 +1,7 @@
 const query = new URLSearchParams(window.location.search);
 const hash = new URLSearchParams(window.location.hash.slice(1));
 const type = query.get("type") || hash.get("type");
-const isAuthCallback = ["invite", "recovery"].includes(type)
+const isAuthCallback = query.get("password_setup") === "1" || ["invite", "recovery"].includes(type)
   || query.has("code")
   || query.has("token_hash")
   || hash.has("access_token");
