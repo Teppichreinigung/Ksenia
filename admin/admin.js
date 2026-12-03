@@ -487,7 +487,7 @@ async function handleAuthChange(user, authEvent = "") {
   passwordResetForm.hidden = true;
   logoutButton.hidden = !user;
 
-  if (authEvent === "PASSWORD_RECOVERY" && user) {
+  if (user && (authEvent === "PASSWORD_RECOVERY" || sessionStorage.getItem("ksenia-password-setup") === "1")) {
     loginForm.hidden = true;
     passwordResetForm.hidden = false;
     logoutButton.hidden = true;
@@ -579,7 +579,7 @@ passwordResetForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  await supabase.auth.signOut();
+  sessionStorage.removeItem("ksenia-password-setup"); await supabase.auth.signOut();
   passwordInput.value = "";
   passwordResetForm.hidden = true;
   loginForm.hidden = false;
