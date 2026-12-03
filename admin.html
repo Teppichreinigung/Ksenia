@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f3ede3">
   <link rel="icon" href="assets/ksenia-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <title>Verwaltung – Ksenia Teppich- &amp; Hausreinigung</title>
+  <script src="auth-callback.js"></script><title>Verwaltung – Ksenia Teppich- &amp; Hausreinigung</title>
 </head>
 <body class="admin-page">
   <header class="site-header">
@@ -39,7 +39,7 @@
         <label for="login-password">Passwort</label>
         <input id="login-password" type="password" autocomplete="current-password" required>
         <button class="button button-primary" id="login-button" type="submit">Anmelden</button>
-        <button class="button button-secondary" id="logout-button" type="button" hidden>Abmelden</button>
+        <button class="button button-secondary" id="password-request-button" type="button">Passwort-Link anfordern</button><button class="button button-secondary" id="logout-button" type="button" hidden>Abmelden</button>
       </form>
       <form class="admin-login-form" id="password-reset-form" hidden>
         <h2>Neues Passwort festlegen</h2>
@@ -189,6 +189,6 @@
     </div>
   </main>
 
-  <script type="module" src="admin/admin.js"></script>
+  <script type="module" src="admin/admin.js"></script><script type="module" src="admin/password-request.js"></script>
 </body>
 </html>
