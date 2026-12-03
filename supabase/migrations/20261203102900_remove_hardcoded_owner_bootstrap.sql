@@ -61,6 +61,7 @@ as $$
   );
 $$;
 
+drop policy if exists "Admins can read their own role and owner can manage users" on public.admin_users;
 drop policy if exists "Admins can read their own role and manage users" on public.admin_users;
 create policy "Users can read their own role and admins can read all roles"
 on public.admin_users for select to authenticated
