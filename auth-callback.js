@@ -14,7 +14,7 @@ if (hasAuthError) {
   sessionStorage.removeItem("ksenia-password-setup");
   if (window.location.pathname.endsWith("/") || window.location.pathname.endsWith("/index.html")) {
     const destination = new URL("admin.html", window.location.href);
-    destination.search = "?auth_error=1";
+    destination.search = "?auth_error=1&v=20261203-2";
     destination.hash = "";
     window.location.replace(destination.href);
   } else {
