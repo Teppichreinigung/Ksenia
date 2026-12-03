@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <circle cx="50" cy="50" r="46" fill="#F3EEE5" stroke="#76654E" stroke-width="1.2"/>
+  <circle cx="50" cy="50" r="42" stroke="#B29B7A" stroke-width=".7"/>
+  <path d="M50 12 55 18l8-2 2 8 8 2-2 8 6 6-5 7 3 8-8 4-1 8-9 1-7 7-7-6-9 2-3-8-8-3 1-9-6-6 5-7-3-8 8-4 1-9 9-1 7-6 7 5 8-2Z" stroke="#B29B7A" stroke-width=".8"/>
+  <path d="M50 19 77 50 50 81 23 50 50 19Z" stroke="#76654E" stroke-width=".8"/>
+  <path d="M50 26 70 50 50 74 30 50 50 26Z" stroke="#B29B7A" stroke-width=".7"/>
+  <path d="M36 31h5m18 0h5M36 69h5m18 0h5M31 40v5m38 0v5M31 55v5m38-5v5" stroke="#8A7256" stroke-linecap="round" stroke-width="1"/>
+  <path d="M39 34v32m0-16 21-18M42 50l19 17" stroke="#292621" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+  <path d="M36 34h6m16-3 4 4m-4 30 4 4m-26-3h6" stroke="#292621" stroke-linecap="round" stroke-width="1.5"/>
+  <path d="m50 7 1.8 3.2L55 12l-3.2 1.8L50 17l-1.8-3.2L45 12l3.2-1.8L50 7Zm0 76 1.8 3.2L55 88l-3.2 1.8L50 93l-1.8-3.2L45 88l3.2-1.8L50 83ZM7 50l3.2-1.8L12 45l1.8 3.2L17 50l-3.2 1.8L12 55l-1.8-3.2L7 50Zm76 0 3.2-1.8L88 45l1.8 3.2L93 50l-3.2 1.8L88 55l-1.8-3.2L83 50Z" fill="#8A7256"/>
+  <circle cx="50" cy="50" r="2" fill="#8A7256"/>
+</svg>

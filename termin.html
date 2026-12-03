@@ -3,436 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4eee5">
-  <meta name="description" content="Wunschtermin für eine Teppichreinigung bei Ksenia anfragen.">
-  <title>Termin anfragen – Ksenia Teppichreinigung</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #382f28;
-      --muted: #786e64;
-      --paper: #f4eee5;
-      --paper-light: #fbf8f2;
-      --brown: #856448;
-      --brown-dark: #694d36;
-      --line: #e7ddd0;
-      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    a { color: inherit; }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: min(1240px, calc(100% - 64px));
-      height: 88px;
-      margin: auto;
-      border-bottom: 1px solid rgb(133 100 72 / 16%);
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 13px;
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    .brand-mark {
-      display: grid;
-      width: 48px;
-      height: 48px;
-      place-items: center;
-      border: 1px solid var(--brown);
-      border-radius: 50%;
-      color: var(--brown);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 25px;
-    }
-
-    .brand-text { display: grid; line-height: 1.2; }
-    .brand-name { font-family: Georgia, "Times New Roman", serif; font-size: 19px; }
-    .brand-subtitle { margin-top: 5px; color: var(--muted); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
-    .back-link { color: var(--muted); font-size: 13px; text-decoration: none; }
-    .back-link:hover { color: var(--brown-dark); }
-
-    main {
-      width: min(1240px, calc(100% - 64px));
-      margin: 56px auto 88px;
-    }
-
-    .intro {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 40px;
-      margin-bottom: 34px;
-    }
-
-    .eyebrow {
-      margin: 0 0 13px;
-      color: var(--brown);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .17em;
-      text-transform: uppercase;
-    }
-
-    h1, h2, h3, p { margin-top: 0; }
-
-    h1 {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(46px, 6vw, 72px);
-      font-weight: 400;
-      letter-spacing: -.045em;
-      line-height: 1;
-    }
-
-    .intro-copy {
-      max-width: 430px;
-      margin: 0 0 4px;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .booking-shell {
-      display: grid;
-      grid-template-columns: minmax(0, 1.16fr) minmax(390px, .84fr);
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--paper-light);
-      box-shadow: 0 16px 42px rgb(73 51 35 / 7%);
-    }
-
-    .calendar-panel { padding: clamp(28px, 4vw, 52px); }
-    .details-panel {
-      padding: clamp(28px, 3.5vw, 46px);
-      border-left: 1px solid var(--line);
-      background: #f5eee4;
-    }
-
-    .step-heading {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      margin: 0 0 8px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(25px, 2.5vw, 31px);
-      font-weight: 400;
-      line-height: 1.2;
-    }
-
-    .step-number {
-      display: grid;
-      flex: 0 0 36px;
-      width: 36px;
-      height: 36px;
-      place-items: center;
-      border: 1px solid #c9ad8e;
-      border-radius: 50%;
-      color: var(--brown-dark);
-      font-family: "Avenir Next", Avenir, sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .section-note { margin: 0 0 28px 51px; color: var(--muted); font-size: 13px; }
-
-    .month-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 19px;
-    }
-
-    .month-label { margin: 0; font-size: 21px; font-weight: 650; }
-    .month-nav { display: flex; gap: 9px; }
-
-    .month-nav button {
-      display: grid;
-      width: 46px;
-      height: 46px;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      background: #fffdfa;
-      color: var(--ink);
-      cursor: pointer;
-      font-size: 22px;
-    }
-
-    .month-nav button:hover:not(:disabled) { border-color: var(--brown); color: var(--brown-dark); }
-    .month-nav button:disabled { color: #b7aca0; cursor: not-allowed; }
-
-    .calendar {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .weekday {
-      padding: 8px 0 10px;
-      color: var(--muted);
-      text-align: center;
-      font-size: 12px;
-      font-weight: 650;
-    }
-
-    .day, .day-spacer { min-width: 0; min-height: 62px; }
-
-    .day {
-      display: grid;
-      place-items: center;
-      padding: 0;
-      border: 1px solid transparent;
-      border-radius: 5px;
-      background: transparent;
-      color: var(--ink);
-      cursor: pointer;
-      font: inherit;
-      font-size: 16px;
-      transition: border-color .15s, background .15s, color .15s;
-    }
-
-    .day:hover:not(:disabled) { border-color: #c9ad8e; background: #f4ece1; }
-    .day:disabled { color: #c5bdb4; cursor: not-allowed; }
-    .day.today { border-color: #c9ad8e; }
-    .day.selected { border-color: var(--brown); background: var(--brown); color: #fffaf3; }
-    .day:focus-visible, .time-slot:focus-visible, .month-nav button:focus-visible, input:focus-visible, textarea:focus-visible, .send-button:focus-visible {
-      outline: 3px solid #c4a582;
-      outline-offset: 3px;
-    }
-
-    .selection-summary {
-      min-height: 25px;
-      margin: 19px 0 28px;
-      color: var(--brown-dark);
-      font-size: 14px;
-      font-weight: 650;
-    }
-
-    .time-heading { margin: 0 0 13px; font-size: 15px; font-weight: 650; }
-    .time-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-
-    .time-slot {
-      min-height: 50px;
-      padding: 9px;
-      border: 1px solid #ddd1c2;
-      border-radius: 4px;
-      background: #fffdfa;
-      color: var(--ink);
-      cursor: pointer;
-      font: inherit;
-      font-size: 14px;
-      transition: border-color .15s, background .15s;
-    }
-
-    .time-slot:hover:not(:disabled) { border-color: var(--brown); }
-    .time-slot.selected { border-color: var(--brown); background: #e9dccb; color: var(--brown-dark); font-weight: 700; }
-    .time-slots[aria-disabled="true"] { opacity: .53; }
-    .time-slots[aria-disabled="true"] .time-slot { cursor: not-allowed; }
-    .time-hint { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
-
-    .details-panel .section-note { margin-bottom: 28px; }
-    .service-label {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 0 0 27px;
-      padding: 16px 17px;
-      border: 1px solid #e0d1bf;
-      border-radius: 4px;
-      background: #fbf6ee;
-      color: var(--brown-dark);
-      font-size: 15px;
-      font-weight: 650;
-    }
-
-    .service-mark {
-      display: grid;
-      width: 31px;
-      height: 31px;
-      place-items: center;
-      border-radius: 50%;
-      background: #e9dccb;
-      font-size: 14px;
-    }
-
-    .field { margin-bottom: 20px; }
-
-    label {
-      display: block;
-      margin-bottom: 8px;
-      color: #51463c;
-      font-size: 13px;
-      font-weight: 650;
-    }
-
-    .optional { color: var(--muted); font-size: 12px; font-weight: 400; }
-
-    input[type="text"], input[type="email"], input[type="tel"], textarea {
-      width: 100%;
-      min-height: 54px;
-      padding: 14px 15px;
-      border: 1px solid #ded2c4;
-      border-radius: 4px;
-      background: #fffdfa;
-      color: var(--ink);
-      font: inherit;
-      font-size: 14px;
-    }
-
-    textarea { min-height: 112px; resize: vertical; }
-    input::placeholder, textarea::placeholder { color: #9c9186; }
-    input:focus, textarea:focus { border-color: var(--brown); outline: none; box-shadow: 0 0 0 3px rgb(133 100 72 / 12%); }
-
-    .consent-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      margin: 4px 0 21px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.55;
-    }
-
-    .consent-row input { width: 17px; height: 17px; flex: 0 0 17px; margin: 2px 0 0; accent-color: var(--brown); }
-    .consent-row label { margin: 0; color: inherit; font-size: inherit; font-weight: 400; }
-
-    .send-button {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 13px;
-      width: 100%;
-      min-height: 60px;
-      padding: 14px 20px;
-      border: 1px solid var(--brown);
-      border-radius: 4px;
-      background: var(--brown);
-      color: #fffaf3;
-      cursor: pointer;
-      font: inherit;
-      font-size: 15px;
-      font-weight: 650;
-      transition: background .15s, border-color .15s;
-    }
-
-    .send-button:hover:not(:disabled) { border-color: var(--brown-dark); background: var(--brown-dark); }
-    .send-button:disabled { cursor: wait; opacity: .7; }
-    .send-arrow { font-size: 19px; }
-
-    .privacy-note { margin: 14px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
-    .form-status { margin: 17px 0 0; color: #9c3d32; font-size: 13px; }
-    .form-status:empty { display: none; }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      width: min(1240px, calc(100% - 64px));
-      margin: auto;
-      padding: 25px 0 30px;
-      border-top: 1px solid rgb(133 100 72 / 16%);
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    footer a { text-decoration: none; }
-
-    @media (max-width: 900px) {
-      .booking-shell { grid-template-columns: minmax(0, 1fr) minmax(330px, .85fr); }
-      .calendar-panel, .details-panel { padding: 28px; }
-      .day, .day-spacer { min-height: 54px; }
-      .calendar { gap: 5px; }
-    }
-
-    @media (max-width: 760px) {
-      .topbar { width: calc(100% - 40px); height: 76px; }
-      main { width: calc(100% - 40px); margin-top: 40px; }
-      .intro { display: block; margin-bottom: 27px; }
-      .intro-copy { max-width: 550px; margin-top: 17px; }
-      .booking-shell { grid-template-columns: 1fr; }
-      .details-panel { border-top: 1px solid var(--line); border-left: 0; }
-      .calendar-panel, .details-panel { padding: 32px; }
-      footer { width: calc(100% - 40px); }
-    }
-
-    @media (max-width: 480px) {
-      .topbar { width: calc(100% - 32px); height: 70px; }
-      .brand-mark { width: 42px; height: 42px; font-size: 22px; }
-      .brand-name { font-size: 16px; }
-      .brand-subtitle { font-size: 8px; }
-      .back-link { font-size: 11px; }
-      main { width: calc(100% - 24px); margin-top: 32px; }
-      .intro { margin-bottom: 22px; }
-      h1 { font-size: 48px; }
-      .intro-copy { font-size: 13px; }
-      .calendar-panel, .details-panel { padding: 23px 17px; }
-      .step-heading { gap: 11px; font-size: 24px; }
-      .step-number { flex-basis: 32px; width: 32px; height: 32px; }
-      .section-note { margin-left: 43px; font-size: 12px; }
-      .month-label { font-size: 18px; }
-      .month-nav button { width: 40px; height: 40px; }
-      .calendar { gap: 3px; }
-      .weekday { font-size: 10px; }
-      .day, .day-spacer { min-height: 43px; }
-      .day { font-size: 13px; }
-      .time-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-      .time-slot { min-height: 45px; font-size: 13px; }
-      input[type="text"], input[type="email"], input[type="tel"], textarea { min-height: 51px; }
-      footer { width: calc(100% - 32px); flex-direction: column; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
-  </style>
+  <meta name="theme-color" content="#f3ede3">
+  <meta name="description" content="Fragen Sie einen Termin für Teppichreinigung oder Hausreinigung bei Ksenia an. Wählen Sie Datum und Uhrzeit.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Termin anfragen – Ksenia Teppich- &amp; Hausreinigung">
+  <meta property="og:description" content="Wunschtermin für Teppichreinigung oder Hausreinigung anfragen.">
+  <link rel="canonical" href="https://teppichreinigung.github.io/Ksenia/termin.html">
+  <link rel="icon" href="assets/ksenia-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site-status.js"></script>
+  <title>Termin anfragen – Ksenia Teppich- &amp; Hausreinigung</title>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="index.html" aria-label="Ksenia Teppichreinigung – Startseite">
-      <span class="brand-mark" aria-hidden="true">K</span>
-      <span class="brand-text">
-        <span class="brand-name">Ksenia</span>
-        <span class="brand-subtitle">Teppichreinigung</span>
-      </span>
-    </a>
-    <a class="back-link" href="index.html">← Zur Startseite</a>
+  <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Ksenia Teppich- und Hausreinigung – Startseite">
+        <img class="brand-mark" src="assets/ksenia-mark.svg" alt="">
+        <span class="brand-copy">
+          <span class="brand-name">Ksenia</span>
+          <span class="brand-descriptor">Teppich- &amp; Hausreinigung</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <a class="nav-prices button button-secondary" href="preis.html">Preise</a>
+        <a class="nav-process" href="index.html#ablauf">Ablauf</a>
+        <a class="button button-primary" href="index.html">Zur Startseite <span class="arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow">Ksenia Teppichreinigung · Persönlich & sorgfältig</p>
-      <h1 id="page-title">Wunschtermin<br>auswählen.</h1>
-      <p class="intro-copy">Wählen Sie Ihren Wunschtag und eine Uhrzeit für die Teppichreinigung. Ich melde mich persönlich, um den Termin zu bestätigen.</p>
+  <main class="container booking-main" id="main-content">
+    <section class="booking-intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Teppich- und Hausreinigung</p>
+        <h1 id="page-title">Terminanfrage</h1>
+      </div>
+      <p class="booking-intro-copy">Wählen Sie die gewünschte Leistung, Datum und Uhrzeit. Ich melde mich bei Ihnen. Der Termin ist erst nach meiner Rückmeldung bestätigt.</p>
     </section>
 
-    <form class="booking-shell" id="booking-form" novalidate>
+    <form class="booking-layout" id="booking-form" action="https://submit-form.com/2QV8BZN2E" method="post">
       <section class="calendar-panel" aria-labelledby="calendar-title">
-        <input type="hidden" name="_email.subject" value="Terminanfrage – Ksenia Teppichreinigung">
-        <h2 class="step-heading" id="calendar-title"><span class="step-number">01</span>Termin auswählen</h2>
-        <p class="section-note">Erst einen Tag auswählen, dann eine Uhrzeit.</p>
+        <input type="hidden" name="_email.subject" value="Reinigungsanfrage – Ksenia">
+        <h2 class="step-heading" id="calendar-title"><span class="step-number">01</span>Wunschtermin</h2>
+        <p class="section-note">Erst einen Tag, dann eine Uhrzeit wählen.</p>
 
         <div class="month-bar">
           <p class="month-label" id="month-label" aria-live="polite"></p>
-          <div class="month-nav">
+          <div class="month-nav" aria-label="Monat wechseln">
             <button type="button" id="previous-month" aria-label="Vorheriger Monat">‹</button>
             <button type="button" id="next-month" aria-label="Nächster Monat">›</button>
           </div>
@@ -442,7 +61,7 @@
 
         <h3 class="time-heading">Uhrzeit auswählen</h3>
         <div class="time-slots" id="time-slots" role="group" aria-label="Uhrzeit auswählen" aria-disabled="true"></div>
-        <p class="time-hint">Die Uhrzeit ist ein Wunschtermin. Sie wird persönlich bestätigt.</p>
+        <p class="time-hint">Bereits bestätigte Termine sind durchgestrichen. Ihre Anfrage ist erst nach meiner Rückmeldung bestätigt.</p>
         <input type="hidden" name="Wunschtag" id="selected-date">
         <input type="hidden" name="Wunschuhrzeit" id="selected-time">
       </section>
@@ -450,12 +69,22 @@
       <section class="details-panel" aria-labelledby="details-title">
         <h2 class="step-heading" id="details-title"><span class="step-number">02</span>Ihre Angaben</h2>
         <p class="section-note">Damit ich mich bei Ihnen melden kann.</p>
-
-        <div class="service-label"><span class="service-mark" aria-hidden="true">✦</span> Teppichreinigung</div>
+        <div class="field">
+          <label for="service">Gewünschte Leistung</label>
+          <select id="service" name="Gewünschte Leistung" required>
+            <option value="" selected disabled>Bitte auswählen</option>
+            <option value="Teppichreinigung">Teppichreinigung</option>
+            <option value="Hausreinigung">Hausreinigung</option>
+          </select>
+        </div>
 
         <div class="field">
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" autocomplete="name" placeholder="Vor- und Nachname" required>
+          <label for="first-name">Vorname</label>
+          <input id="first-name" name="Vorname" type="text" autocomplete="given-name" maxlength="80" required>
+        </div>
+        <div class="field">
+          <label for="last-name">Nachname</label>
+          <input id="last-name" name="Nachname" type="text" autocomplete="family-name" maxlength="80" required>
         </div>
         <div class="field">
           <label for="email">E-Mail-Adresse</label>
@@ -466,202 +95,53 @@
           <input id="phone" name="Telefon" type="tel" autocomplete="tel" placeholder="Für Rückfragen">
         </div>
         <div class="field">
-          <label for="location">Postleitzahl und Ort</label>
-          <input id="location" name="Postleitzahl und Ort" type="text" autocomplete="postal-code" placeholder="z. B. 10115 Berlin" required>
+          <label for="street-address">Straße und Hausnummer</label>
+          <input id="street-address" name="Straße und Hausnummer" type="text" autocomplete="street-address" placeholder="Zum Beispiel Musterstraße 12" required>
         </div>
         <div class="field">
-          <label for="notes">Hinweis zum Teppich <span class="optional">(optional)</span></label>
-          <textarea id="notes" name="Hinweis zum Teppich" placeholder="Zum Beispiel Größe oder besondere Flecken"></textarea>
+          <label for="location">Postleitzahl und Ort</label>
+          <input id="location" name="Postleitzahl und Ort" type="text" autocomplete="postal-code" placeholder="Zum Beispiel 10115 Berlin" required>
+        </div>
+        <div class="field">
+          <label for="notes">Hinweis zur Reinigung <span class="optional">(optional)</span></label>
+          <textarea id="notes" name="Hinweis zur Reinigung" placeholder="Zum Beispiel Teppichgröße oder gewünschte Arbeiten im Haushalt"></textarea>
         </div>
 
         <div class="consent-row">
-          <input id="consent" name="Einwilligung" type="checkbox" required>
-          <label for="consent">Ich bin einverstanden, dass meine Angaben zur Bearbeitung über Formspark an Ksenia weitergeleitet werden.</label>
+          <input id="consent" name="Einwilligung" type="checkbox" value="Ja" required>
+          <label for="consent">Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage in Supabase gespeichert und für die E-Mail-Benachrichtigung über Formspark an Ksenia weitergeleitet werden.</label>
         </div>
-        <button class="send-button" id="send-button" type="submit">Terminanfrage senden <span class="send-arrow" aria-hidden="true">→</span></button>
-        <p class="privacy-note">Die Anfrage ist unverbindlich. Formspark verarbeitet die Angaben zur Weiterleitung. Bitte ergänzen Sie vor Veröffentlichung die Datenschutzhinweise des Betriebs.</p>
+        <button class="send-button" id="send-button" type="submit" disabled>
+          <span>Terminanfrage senden</span>
+          <span class="send-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="privacy-note">Die Angaben werden in Supabase gespeichert und für die E-Mail-Benachrichtigung über Formspark weitergeleitet. Bitte senden Sie keine besonders vertraulichen Angaben.</p>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <noscript><p class="privacy-note">Für Kalender- und Uhrzeitauswahl muss JavaScript aktiviert sein.</p></noscript>
       </section>
     </form>
   </main>
 
-  <footer>
-    <span>© Ksenia Teppichreinigung</span>
-    <a href="index.html">Zur Startseite</a>
+  <footer class="site-footer booking-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-block">
+        <a class="footer-brand" href="index.html">
+          <img src="assets/ksenia-mark.svg" alt="">
+          <span>Ksenia Teppich- &amp; Hausreinigung</span>
+        </a>
+        <p class="footer-description">Teppich- und Hausreinigung nach Absprache. Eine Anfrage ist noch keine Terminbestätigung.</p>
+      </div>
+      <nav class="footer-links" aria-label="Fußzeilennavigation">
+        <a href="preis.html">Preise</a>
+        <a href="index.html#ablauf">Ablauf</a>
+        <a href="index.html">Zur Startseite</a>
+      </nav>
+      <div class="footer-bottom">
+        <span>© 2026 Ksenia Teppich- &amp; Hausreinigung</span>
+      </div>
+    </div>
   </footer>
 
-  <script>
-    const FORMSPARK_ENDPOINT = "https://submit-form.com/2QV8BZN2E";
-    const form = document.querySelector("#booking-form");
-    const calendar = document.querySelector("#calendar");
-    const monthLabel = document.querySelector("#month-label");
-    const summary = document.querySelector("#selection-summary");
-    const timeSlots = document.querySelector("#time-slots");
-    const dateInput = document.querySelector("#selected-date");
-    const timeInput = document.querySelector("#selected-time");
-    const status = document.querySelector("#form-status");
-    const sendButton = document.querySelector("#send-button");
-    const previousButton = document.querySelector("#previous-month");
-    const nextButton = document.querySelector("#next-month");
-    const weekdays = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-    const times = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"];
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    let displayedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
-    let selectedDate = "";
-    let selectedTime = "";
-
-    function dateKey(date) {
-      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-    }
-
-    function renderCalendar() {
-      calendar.replaceChildren();
-      monthLabel.textContent = new Intl.DateTimeFormat("de-DE", {
-        month: "long",
-        year: "numeric"
-      }).format(displayedMonth);
-
-      weekdays.forEach((weekday) => {
-        const label = document.createElement("span");
-        label.className = "weekday";
-        label.textContent = weekday;
-        label.setAttribute("aria-hidden", "true");
-        calendar.append(label);
-      });
-
-      const firstDay = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth(), 1);
-      const offset = (firstDay.getDay() + 6) % 7;
-      for (let i = 0; i < offset; i += 1) {
-        const spacer = document.createElement("span");
-        spacer.className = "day-spacer";
-        spacer.setAttribute("aria-hidden", "true");
-        calendar.append(spacer);
-      }
-
-      const daysInMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 0).getDate();
-      for (let day = 1; day <= daysInMonth; day += 1) {
-        const date = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth(), day);
-        const key = dateKey(date);
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "day";
-        button.textContent = String(day);
-        button.setAttribute("aria-label", new Intl.DateTimeFormat("de-DE", {
-          weekday: "long",
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        }).format(date));
-        button.setAttribute("aria-pressed", String(key === selectedDate));
-        button.disabled = date < today;
-        if (date.toDateString() === today.toDateString()) button.classList.add("today");
-        if (key === selectedDate) button.classList.add("selected");
-        button.addEventListener("click", () => {
-          selectedDate = key;
-          selectedTime = "";
-          dateInput.value = key;
-          timeInput.value = "";
-          summary.textContent = new Intl.DateTimeFormat("de-DE", {
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-          }).format(date);
-          renderCalendar();
-          renderTimes();
-        });
-        calendar.append(button);
-      }
-
-      const firstBookableMonth = new Date(today.getFullYear(), today.getMonth(), 1);
-      previousButton.disabled = displayedMonth <= firstBookableMonth;
-    }
-
-    function renderTimes() {
-      timeSlots.replaceChildren();
-      timeSlots.setAttribute("aria-disabled", String(!selectedDate));
-      times.forEach((time) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "time-slot";
-        button.textContent = time;
-        button.disabled = !selectedDate;
-        button.setAttribute("aria-pressed", String(time === selectedTime));
-        if (time === selectedTime) button.classList.add("selected");
-        button.addEventListener("click", () => {
-          selectedTime = time;
-          timeInput.value = time;
-          renderTimes();
-        });
-        timeSlots.append(button);
-      });
-    }
-
-    previousButton.addEventListener("click", () => {
-      displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() - 1, 1);
-      renderCalendar();
-    });
-
-    nextButton.addEventListener("click", () => {
-      displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 1);
-      renderCalendar();
-    });
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      status.textContent = "";
-      status.style.color = "";
-
-      if (!form.reportValidity()) return;
-      if (!selectedDate || !selectedTime) {
-        status.textContent = "Bitte wählen Sie im Kalender einen Tag und eine Uhrzeit aus.";
-        return;
-      }
-      if (window.location.protocol === "file:") {
-        status.textContent = "Die lokale Vorschau versendet nichts. Bitte testen Sie das Formular auf der veröffentlichten GitHub-Pages-Seite.";
-        return;
-      }
-      if (!FORMSPARK_ENDPOINT) {
-        status.textContent = "Das Formular ist noch nicht verbunden. Erstellen Sie ein Formular bei Formspark und tragen Sie danach dessen Endpunkt hier ein.";
-        return;
-      }
-
-      sendButton.disabled = true;
-      sendButton.firstChild.textContent = "Wird gesendet ";
-      try {
-        const response = await fetch(FORMSPARK_ENDPOINT, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { Accept: "application/json" }
-        });
-
-        if (!response.ok) {
-          status.textContent = "Die Anfrage konnte nicht gesendet werden. Bitte prüfen Sie den Formspark-Endpunkt oder versuchen Sie es später erneut.";
-          return;
-        }
-
-        form.reset();
-        selectedDate = "";
-        selectedTime = "";
-        dateInput.value = "";
-        timeInput.value = "";
-        summary.textContent = "Noch kein Tag ausgewählt";
-        renderCalendar();
-        renderTimes();
-        status.style.color = "var(--brown-dark)";
-        status.textContent = "Vielen Dank! Ihre Terminanfrage wurde gesendet. Ksenia meldet sich persönlich bei Ihnen.";
-      } catch (error) {
-        console.error("Formspark-Anfrage fehlgeschlagen:", error);
-        status.textContent = "Beim Senden ist ein Verbindungsfehler aufgetreten. Bitte versuchen Sie es erneut.";
-      } finally {
-        sendButton.disabled = false;
-        sendButton.firstChild.textContent = "Terminanfrage senden ";
-      }
-    });
-
-    renderCalendar();
-    renderTimes();
-  </script>
+  <script type="module" src="booking.js"></script>
 </body>
 </html>

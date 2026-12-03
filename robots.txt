@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /admin.html
+Disallow: /wartung/
+Disallow: /countdown/
+
+Sitemap: https://teppichreinigung.github.io/Ksenia/sitemap.xml

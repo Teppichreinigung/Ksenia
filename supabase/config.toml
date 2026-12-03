@@ -1,0 +1,4 @@
+project_id = "ksenia-reinigung"
+
+[functions.invite-manager]
+verify_jwt = true
