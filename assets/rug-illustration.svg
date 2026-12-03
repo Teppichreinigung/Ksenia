@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="85 45 470 420" fill="none">
+  <defs>
+    <pattern id="weave" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0 2.5h9M2.5 0v9" stroke="#6E523A" stroke-opacity=".14" stroke-width=".7"/>
+      <path d="M0 7h9M7 0v9" stroke="#FFF8EA" stroke-opacity=".34" stroke-width=".7"/>
+    </pattern>
+    <pattern id="field" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M21 5 26 15 37 21 26 27 21 38 15 27 5 21 15 15 21 5Z" stroke="#735638" stroke-opacity=".36" stroke-width="1"/>
+      <path d="M21 14 24 19 29 21 24 24 21 29 18 24 13 21 18 19 21 14Z" fill="#8A6745" fill-opacity=".52"/>
+      <circle cx="21" cy="21" r="2" fill="#F2E3CA"/>
+    </pattern>
+  </defs>
+  <g transform="rotate(-8 326 266)">
+    <path d="m151 79 333 7 28 343-391-8 30-342Z" fill="#A98765" stroke="#624832" stroke-width="3"/>
+    <path d="m151 79 333 7 28 343-391-8 30-342Z" fill="url(#weave)"/>
+    <path d="m169 99 297 6 22 302-350-7 31-301Z" fill="#D5BD9D" stroke="#F0E3D0" stroke-width="2"/>
+    <path d="m181 111 273 6 20 278-325-7 32-277Z" fill="#C5A783" stroke="#725537" stroke-width="3"/>
+    <path d="m181 111 273 6 20 278-325-7 32-277Z" fill="url(#field)"/>
+    <path d="m196 125 243 5 17 249-291-6 31-248Z" stroke="#F1E4D2" stroke-width="2"/>
+    <path d="m205 137 225 5 15 225-270-5 30-225Z" stroke="#725537" stroke-width="1.6"/>
+    <path d="m320 158 61 74-56 91-60-74 55-91Z" fill="#D8C3A4" stroke="#644832" stroke-width="2"/>
+    <path d="m320 174 44 59-40 65-45-57 41-67Z" fill="#A77E59" stroke="#F0E3D0" stroke-width="2"/>
+    <path d="m320 191 28 42-25 41-29-40 26-43Z" fill="#DCC8AA" stroke="#644832" stroke-width="1.5"/>
+    <path d="m320 208 13 25-12 21-14-20 13-26Z" fill="#725537"/>
+    <path d="m199 154 12 12-12 12-12-12 12-12Zm238 5 12 12-12 12-12-12 12-12Zm-24 188 12 12-12 12-12-12 12-12Zm-237-5 12 12-12 12-12-12 12-12Z" fill="#735638" stroke="#F0E3D0" stroke-width="1.5"/>
+    <path d="m145 88-13-5m14 14-15-3m14 13-15-1m14 13-15 1m14 13-15 3m14 13-15 5m15 263-14 3m15 10-15 1m15 10-15-1m15 10-15-3m15 10-14-5" stroke="#725537" stroke-linecap="round" stroke-width="2"/>
+    <path d="m486 95 14-4m-13 13 15-2m-14 12 15 1m-14 12 15 3m-14 12 15 5m-15 271 14 3m-15 10 15 1m-15 10 15-1m-15 10 15-3m-15 10 14-5" stroke="#725537" stroke-linecap="round" stroke-width="2"/>
+  </g>
+</svg>
