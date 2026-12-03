@@ -3,7 +3,7 @@ create extension if not exists pgcrypto;
 create table public.admin_users (
   user_id uuid primary key references auth.users (id) on delete cascade,
   email text not null unique,
-  role text not null check (role in ('owner', 'manager')),
+  role text not null check (role in ('admin', 'owner')),
   created_at timestamptz not null default now()
 );
 
@@ -18,7 +18,7 @@ as $$
     select 1
     from public.admin_users
     where user_id = (select auth.uid())
-      and role in ('owner', 'manager')
+      and role in ('admin', 'owner')
   );
 $$;
 
@@ -34,6 +34,21 @@ as $$
     from public.admin_users
     where user_id = (select auth.uid())
       and role = 'owner'
+  );
+$$;
+
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1
+    from public.admin_users
+    where user_id = (select auth.uid())
+      and role = 'admin'
   );
 $$;
 
@@ -90,13 +105,13 @@ alter table public.site_settings enable row level security;
 alter table public.booking_requests enable row level security;
 alter table public.calendar_slots enable row level security;
 
-create policy "Admins can read their own role and owner can manage users"
+create policy "Admins can read their own role and manage users"
 on public.admin_users for select to authenticated
-using (user_id = (select auth.uid()) or (select public.is_owner()));
+using (user_id = (select auth.uid()) or (select public.is_admin()));
 
-create policy "Owner can remove manager access"
+create policy "Admins can remove owner access"
 on public.admin_users for delete to authenticated
-using ((select public.is_owner()) and role = 'manager');
+using ((select public.is_admin()) and role = 'owner');
 
 create policy "Public can read website settings"
 on public.site_settings for select to anon, authenticated
@@ -273,7 +288,7 @@ security definer
 set search_path = ''
 as $$
 begin
-  if not (select public.is_owner()) then
+  if not (select public.is_admin()) then
     raise exception 'Not authorized' using errcode = '42501';
   end if;
   if p_mode not in ('live', 'maintenance', 'countdown') or p_release_at is null then

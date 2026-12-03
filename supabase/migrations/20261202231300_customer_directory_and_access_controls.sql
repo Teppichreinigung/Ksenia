@@ -12,7 +12,7 @@ as $$
     select 1
     from public.admin_users
     where user_id = (select auth.uid())
-      and role in ('owner', 'manager')
+      and role in ('admin', 'owner')
       and disabled = false
   );
 $$;
@@ -33,13 +33,13 @@ as $$
   );
 $$;
 
-drop policy if exists "Owner can remove manager access" on public.admin_users;
+drop policy if exists "Admins can remove owner access" on public.admin_users;
 revoke delete on public.admin_users from authenticated;
 
-create policy "Owner can update manager access"
+create policy "Admins can update owner access"
 on public.admin_users for update to authenticated
-using ((select public.is_owner()) and role = 'manager')
-with check ((select public.is_owner()) and role = 'manager');
+using ((select public.is_admin()) and role = 'owner')
+with check ((select public.is_admin()) and role = 'owner');
 
 grant update (disabled) on public.admin_users to authenticated;
 
