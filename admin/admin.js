@@ -496,8 +496,8 @@ async function handleAuthChange(user, authEvent = "") {
   }
 
   if (!user) {
-    currentRole = "";
-    showMessage(loginMessage, "");
+    currentRole = "";     const query = new URLSearchParams(window.location.search);     const hash = new URLSearchParams(window.location.hash.slice(1));     const hasAuthError = query.get("auth_error") === "1"       || ["error", "error_code", "error_description"].some(         (key) => query.has(key) || hash.has(key)       );
+    showMessage(loginMessage, hasAuthError       ? "Der E-Mail-Link konnte nicht bestätigt werden. Er kann abgelaufen oder bereits verwendet sein. Warten Sie wegen des E-Mail-Limits bitte, bevor Sie einen neuen anfordern."       : "");
     return;
   }
 
