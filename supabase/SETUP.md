@@ -5,19 +5,19 @@ Anfragen, Verfügbarkeiten, Preise, Website-Modus und Zugriffsrollen liegen in S
 1. Supabase-Projekt erstellen, öffentliche Registrierung deaktivieren und Authentifizierung mit E-Mail/Passwort aktivieren. E-Mail-Bestätigung eingeschaltet lassen.
 2. Beide Migrationen in Reihenfolge ausführen: zuerst `supabase/migrations/20261202223000_initial_schema.sql`, danach `supabase/migrations/20261202231300_customer_directory_and_access_controls.sql`. Alternativ mit Supabase CLI veröffentlichen.
 3. Die Funktion `invite-manager` deployen. Sie nutzt die serverseitigen Supabase-Umgebungsvariablen; der Service-Role-Key gehört nur in Supabase.
-4. In Authentication → URL Configuration die Website als Site URL eintragen und beide Redirect-URLs erlauben: `https://teppichreinigung.github.io/Ksenia/admin/` und `https://teppichreinigung.github.io/Ksenia/admin/?portal=manager`. Team-Einladungen und Passwort-Links führen zum Team-Portal.
-5. Den Inhaber in Authentication → Users per Einladungs-E-Mail anlegen. Sobald das Konto bestätigt ist, die User-ID aus Supabase Auth in diese SQL-Abfrage einsetzen, um den ersten Inhaberzugang einzurichten:
+4. In Authentication → URL Configuration `https://teppichreinigung.github.io/Ksenia/` als Site URL eintragen und `https://teppichreinigung.github.io/Ksenia/admin.html` sowie `https://teppichreinigung.github.io/Ksenia/admin/` als Redirect-URLs erlauben. Einladungen und Passwort-Links führen zum gemeinsamen Portal.
+5. Den Admin in Authentication → Users per Einladungs-E-Mail anlegen. Sobald das Konto bestätigt ist, die User-ID aus Supabase Auth in diese SQL-Abfrage einsetzen, um den ersten Adminzugang einzurichten:
 
    ```sql
    insert into public.admin_users (user_id, email, role)
-   select id, lower(email), 'owner'
+   select id, lower(email), 'admin'
    from auth.users
    where id = 'USER-ID-AUS-SUPABASE-AUTH';
    ```
 
-   Danach kann sich der Inhaber unter `/admin/` anmelden. Keine Passwörter oder Service-Role-Keys in Dateien oder GitHub speichern.
+   Danach kann sich der Admin unter `/admin.html` anmelden und den Besitzerzugang einladen. Keine Passwörter oder Service-Role-Keys in Dateien oder GitHub speichern.
 6. Einen SMTP-Anbieter für Auth-Einladungen und Passwort-Links einrichten. Ohne SMTP kann Supabase Einladungen im Projekt-Dashboard protokollieren, aber nicht zuverlässig an Teammitglieder zustellen.
-7. Projekt-URL und Publishable/anon Key in `supabase-config.js` eintragen. Der Inhaber meldet sich unter `/admin/` an. Das Team gelangt über `/admin.html` in die Teamverwaltung. Beide Portale verwenden dieselbe Supabase-Datenbank; Teammitglieder können dort Termine bestätigen oder ablehnen, Kundendatensätze nach Nachname oder Kundennummer suchen, Verfügbarkeiten sperren und Preise pflegen. Die Buchungsanfrage erfasst Vor- und Nachname getrennt; die Kundennummer wird beim ersten Auftrag automatisch erstellt. Der Inhaber kann Teamzugänge sperren und Passwort-Links versenden.
+7. Projekt-URL und Publishable/anon Key in `supabase-config.js` eintragen. Admin und Besitzerin melden sich gemeinsam unter `/admin.html` an. Beide können Termine, Kundendaten, Verfügbarkeiten, Preise und Einnahmen verwalten. Nur der Admin kann Benutzer einladen und Wartungs- oder Countdown-Modus aktivieren. Die Buchungsanfrage erfasst Vor- und Nachname getrennt; die Kundennummer wird beim ersten Auftrag automatisch erstellt.
 
 Für Deployments mit Supabase CLI:
 
